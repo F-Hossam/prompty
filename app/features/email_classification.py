@@ -19,16 +19,23 @@ def load_prompt(yaml_file: str):
     system_prompt = data["systemPrompt"]
     examples = data["examples"] if "examples" in data else []
     prompt = system_prompt + (f"examples: {" ".join(examples)}" if len(examples) > 0 else "")
+    name = data["name"]
 
-    return prompt
+    return name, prompt
 
-def classify(email: str, prompt: str) -> str:
+def classify(email: str | list[str], prompt: str) -> dict | list[dict]:
+    if isinstance(email, list):
+        return [classify(item, prompt) for item in email]
+
+    input = f"{prompt} \\n here is the email: {email}"
     response : Response = client.responses.create(
         model=model,
-        input=f"{prompt} \\n here is the email: {email}",
+        input=input,
         text={"format": {"type": "json_object"}},
     )
 
     output = json.loads(response.output_text)
+    output["input"] = input
 
-    return output["category"]
+    return output
+

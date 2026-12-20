@@ -1,5 +1,7 @@
 # About Prompty
 
+# What I'm Doing (Currently)
+
 # Results Achieved
 
 # Architecture

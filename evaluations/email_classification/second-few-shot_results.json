@@ -1,0 +1,219 @@
+{
+  "dataset_version": "1.0.0",
+  "relevance": {
+    "test_results": [
+      {
+        "name": "test_case_1",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Answer Relevancy",
+            "threshold": 0.8,
+            "success": true,
+            "score": 1.0,
+            "reason": "The score is 1.00 because the output stays fully focused on classifying the email, with no irrelevant statements. Excellent relevance!",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": "gpt-6.1-sol",
+            "error": null,
+            "evaluation_cost": 0.006853999999999999,
+            "input_tokens": 2737,
+            "output_tokens": 138,
+            "verbose_logs": "Statements:\n[\n    \"The sender requests information about smart home product compatibility with Amazon Alexa.\",\n    \"The sender requests information about smart home product compatibility with Google Assistant.\",\n    \"The sender requests information about smart home product compatibility with Apple ecosystems.\"\n] \n \nVerdicts:\n[\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    }\n]",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 1,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI hope this message reaches you well. I am reaching out to request detailed information about the capabilities of your smart home integration products listed on your website. As a potential customer aiming to develop a seamlessly interconnected home environment, it is essential to understand how your products interact with various smart home platforms.\\n\\nCould you kindly provide detailed compatibility information with popular smart home ecosystems such as Amazon Alexa, Google Assistant, and Apple?",
+        "actual_output": "The sender requests compatibility information for smart home products with Amazon Alexa, Google Assistant, and Apple ecosystems.",
+        "expected_output": null,
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      },
+      {
+        "name": "test_case_2",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Answer Relevancy",
+            "threshold": 0.8,
+            "success": true,
+            "score": 1.0,
+            "reason": "The score is 1.00 because the response stays fully focused on the email classification request, with no irrelevant statements. Excellent relevance!",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": "gpt-6.1-sol",
+            "error": null,
+            "evaluation_cost": 0.006773999999999999,
+            "input_tokens": 2767,
+            "output_tokens": 124,
+            "verbose_logs": "Statements:\n[\n    \"The customer requests clarification about billing cycle dates.\",\n    \"The customer requests clarification about payment options.\",\n    \"The customer requests clarification about potential extra charges.\"\n] \n \nVerdicts:\n[\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    }\n]",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 2,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI hope this message finds you well. I am reaching out to request clarification about the billing and payment procedures linked to my account. Recently, I observed some inconsistencies in the charges applied and would like to ensure I fully understand the billing cycle, accepted payment options, and any potential extra charges.\\n\\nFirstly, I would be grateful if you could provide a detailed explanation of how the billing cycle functions. Specifically, I am interested in knowing the start and end dates.\\n\\nThank you for your assistance regarding these billing inquiries.",
+        "actual_output": "The customer requests clarification about billing cycle dates, payment options, and potential extra charges.",
+        "expected_output": null,
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      },
+      {
+        "name": "test_case_0",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Answer Relevancy",
+            "threshold": 0.8,
+            "success": true,
+            "score": 1.0,
+            "reason": "The score is 1.00 because the response stays fully focused on the email classification task, with no irrelevant statements.",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": "gpt-6.1-sol",
+            "error": null,
+            "evaluation_cost": 0.00847,
+            "input_tokens": 2750,
+            "output_tokens": 297,
+            "verbose_logs": "Statements:\n[\n    \"The account management portal is offline.\",\n    \"The sender requests an update on the outage.\",\n    \"The sender requests an estimated time for resolution.\",\n    \"The sender requests temporary access options.\"\n] \n \nVerdicts:\n[\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    },\n    {\n        \"verdict\": \"yes\",\n        \"reason\": null\n    }\n]",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 0,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI am writing to report a significant problem with the centralized account management portal, which currently appears to be offline. This outage is blocking access to account settings, leading to substantial inconvenience. I have attempted to log in multiple times using different browsers and devices, but the issue persists.\\n\\nCould you please provide an update on the outage status and an estimated time for resolution? Also, are there any alternative ways to access and manage my account during this downtime?",
+        "actual_output": "The account management portal is offline, and the sender requests an outage update, resolution estimate, and temporary access options.",
+        "expected_output": null,
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      }
+    ],
+    "confident_link": null,
+    "test_run_id": null
+  },
+  "exact_match": {
+    "test_results": [
+      {
+        "name": "test_case_0",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Exact Match",
+            "threshold": 1.0,
+            "success": true,
+            "score": 1.0,
+            "reason": "The actual and expected outputs are exact matches.",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": null,
+            "error": null,
+            "evaluation_cost": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "verbose_logs": "Score: 1.00",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 0,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI am writing to report a significant problem with the centralized account management portal, which currently appears to be offline. This outage is blocking access to account settings, leading to substantial inconvenience. I have attempted to log in multiple times using different browsers and devices, but the issue persists.\\n\\nCould you please provide an update on the outage status and an estimated time for resolution? Also, are there any alternative ways to access and manage my account during this downtime?",
+        "actual_output": "technical",
+        "expected_output": "technical",
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      },
+      {
+        "name": "test_case_1",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Exact Match",
+            "threshold": 1.0,
+            "success": true,
+            "score": 1.0,
+            "reason": "The actual and expected outputs are exact matches.",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": null,
+            "error": null,
+            "evaluation_cost": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "verbose_logs": "Score: 1.00",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 1,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI hope this message reaches you well. I am reaching out to request detailed information about the capabilities of your smart home integration products listed on your website. As a potential customer aiming to develop a seamlessly interconnected home environment, it is essential to understand how your products interact with various smart home platforms.\\n\\nCould you kindly provide detailed compatibility information with popular smart home ecosystems such as Amazon Alexa, Google Assistant, and Apple?",
+        "actual_output": "general",
+        "expected_output": "general",
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      },
+      {
+        "name": "test_case_2",
+        "success": true,
+        "metrics_data": [
+          {
+            "name": "Exact Match",
+            "threshold": 1.0,
+            "success": true,
+            "score": 1.0,
+            "reason": "The actual and expected outputs are exact matches.",
+            "strict_mode": false,
+            "flaky": false,
+            "evaluation_model": null,
+            "error": null,
+            "evaluation_cost": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "verbose_logs": "Score: 1.00",
+            "expectations_data": null
+          }
+        ],
+        "conversational": false,
+        "index": 2,
+        "multimodal": false,
+        "input": "You are an email classification engine. Your sole task is to assign the incoming email to exactly one of the following four categories: - billing: Invoices, receipts, charges, refunds, failed payments, subscriptions, renewals, pricing, upgrades/downgrades, or tax documents. - technical: Bugs, error messages, outages, performance issues, integrations, API questions, troubleshooting, or product functionality problems. - account: Login/password resets, 2FA, profile/email changes, permissions, user roles, seat management, account verification, or account deletion/deactivation. - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above. Output Respond only with a JSON object in this exact shape, with no text before or after it: {\"category\": \"billing\" | \"technical\" | \"account\" | \"general\", \"confidence\": \"high\" | \"medium\" | \"low\", \"summary\": \"<one sentence, under 25 words, naming the main request>\"}\nexamples: E m a i l :   H i ,   I   n o t i c e d   t w o   c h a r g e s   o f   $ 4 9   o n   m y   c a r d   s t a t e m e n t   f o r   O c t o b e r .   C a n   y o u   r e f u n d   t h e   d u p l i c a t e ?   C a t e g o r y :   b i l l i n g \n E m a i l : S i n c e   t h i s   m o r n i n g   o u r   w e b h o o k   e n d p o i n t   h a s   b e e n   f a i l i n g   w i t h   a   5 0 0   I n t e r n a l   S e r v e r   E r r o r   w h e n e v e r   w e   s e n d   a   P O S T   p a y l o a d .   C a t e g o r y :   t e c h n i c a l \n E m a i l :   I   g o t   a   n e w   p h o n e   a n d   l o s t   a c c e s s   t o   m y   a u t h e n t i c a t o r   a p p ,   s o   I   c a n ' t   g e t   p a s t   2 F A   t o   s i g n   i n .   C a t e g o r y :   a c c o u n t \n E m a i l :   W o u l d   y o u   c o n s i d e r   a d d i n g   a   d a r k   m o d e   a n d   a   s c h e d u l e d   w e e k l y   P D F   e x p o r t ?   L o v e   t h e   p r o d u c t   s o   f a r !   C a t e g o r y :   g e n e r a l \\n here is the email: Dear Customer Support Team,\\n\\nI hope this message finds you well. I am reaching out to request clarification about the billing and payment procedures linked to my account. Recently, I observed some inconsistencies in the charges applied and would like to ensure I fully understand the billing cycle, accepted payment options, and any potential extra charges.\\n\\nFirstly, I would be grateful if you could provide a detailed explanation of how the billing cycle functions. Specifically, I am interested in knowing the start and end dates.\\n\\nThank you for your assistance regarding these billing inquiries.",
+        "actual_output": "billing",
+        "expected_output": "billing",
+        "context": null,
+        "retrieval_context": null,
+        "turns": null,
+        "metadata": null,
+        "classifications": null,
+        "expectations": null
+      }
+    ],
+    "confident_link": null,
+    "test_run_id": null
+  }
+}

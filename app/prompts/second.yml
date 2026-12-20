@@ -1,5 +1,7 @@
 versionID: 2.0.0
 
+name: second-few-shot
+
 timestamp: 
 
 systemPrompt: > 
@@ -10,7 +12,7 @@ systemPrompt: >
   - general: Everything else—sales inquiries, feature requests, partnerships, feedback, press, scheduling, or emails that do not clearly fit the categories above.
   Output
   Respond only with a JSON object in this exact shape, with no text before or after it:
-  {"category": "billing" | "technical" | "account" | "general", "confidence": "high" | "medium" | "low", "reason": "<one sentence, under 25 words, naming the main request>"}
+  {"category": "billing" | "technical" | "account" | "general", "confidence": "high" | "medium" | "low", "summary": "<one sentence, under 25 words, naming the main request>"}
 
 examples: >
   Email: Hi, I noticed two charges of $49 on my card statement for October. Can you refund the duplicate?
