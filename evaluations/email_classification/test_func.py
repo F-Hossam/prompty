@@ -6,7 +6,6 @@ from time import perf_counter
 from deepeval.test_case import LLMTestCase
 from deepeval.metrics import ExactMatchMetric, AnswerRelevancyMetric
 from deepeval import evaluate
-from openai import AsyncOpenAI
 from app.features.email_classification import classify_async
 
 import os
@@ -52,23 +51,21 @@ async def load_outputs(dataset, prompt, max_concurrency: int = 4):
         return [], []
 
     semaphore = asyncio.Semaphore(max_concurrency)
-    async with AsyncOpenAI() as client:
-        async def classify_one(email):
-            async with semaphore:
-                started = perf_counter()
-                output, usage = await classify_async(email["email"], prompt, client)
-                output["latency_ms"] = (perf_counter() - started) * 1000
-                return output, usage
+    async def classify_one(email):
+        async with semaphore:
+            started = perf_counter()
+            output, usage = await classify_async(email["email"], prompt)
+            output["latency_ms"] = (perf_counter() - started) * 1000
+            return output, usage
 
-        tasks = [asyncio.create_task(classify_one(email)) for email in dataset]
-        try:
-            results = await asyncio.gather(*tasks)
-        finally:
-            # Finish cancellation before closing the shared HTTP client.
-            for task in tasks:
-                if not task.done():
-                    task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+    tasks = [asyncio.create_task(classify_one(email)) for email in dataset]
+    try:
+        results = await asyncio.gather(*tasks)
+    finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
 
     outputs, usages = zip(*results)
     return list(outputs), list(usages)
