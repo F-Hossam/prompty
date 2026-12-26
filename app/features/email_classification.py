@@ -1,5 +1,5 @@
-from openai import OpenAI
-from openai.types.responses import Response
+from openai import AsyncOpenAI, OpenAI
+from openai.types.responses import Response, ResponseUsage
 import json
 import os
 from dotenv import load_dotenv
@@ -23,7 +23,7 @@ def load_prompt(yaml_file: str):
 
     return name, prompt
 
-def classify(email: str | list[str], prompt: str) -> dict | list[dict]:
+def classify(email: str | list[str], prompt: str) -> tuple[dict, ResponseUsage | None] | list[tuple[dict, ResponseUsage | None]]:
     if isinstance(email, list):
         return [classify(item, prompt) for item in email]
 
@@ -36,6 +36,19 @@ def classify(email: str | list[str], prompt: str) -> dict | list[dict]:
 
     output = json.loads(response.output_text)
     output["input"] = input
+    usage = response.usage
 
-    return output
+    return output, usage
+
+
+async def classify_async(email: str, prompt: str, client: AsyncOpenAI) -> tuple[dict, ResponseUsage | None]:
+    input = f"{prompt} \\n here is the email: {email}"
+    response = await client.responses.create(
+        model=model,
+        input=input,
+        text={"format": {"type": "json_object"}},
+    )
+    output = json.loads(response.output_text)
+    output["input"] = input
+    return output, response.usage
 

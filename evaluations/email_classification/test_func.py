@@ -1,10 +1,14 @@
 from pathlib import Path
+import asyncio
 import json
+import math
+from time import perf_counter
 from deepeval.test_case import LLMTestCase
-from deepeval.dataset import EvaluationDataset, Golden
-from deepeval.metrics import ExactMatchMetric, BaseMetric, AnswerRelevancyMetric
+from deepeval.metrics import ExactMatchMetric, AnswerRelevancyMetric
 from deepeval import evaluate
-from app.features.email_classification import classify
+from openai import AsyncOpenAI
+from app.features.email_classification import classify_async
+
 import os
 from dotenv import load_dotenv
 
@@ -17,7 +21,7 @@ def load_dataset(dataset_path: Path) -> tuple:
     with open(dataset_path, "r", encoding="utf-8") as file:
         dataset : dict = json.load(file)
 
-    return dataset["version"], dataset["emails"][:3]
+    return dataset["version"], dataset["emails"][:4]
 
 
 def load_metrics() -> dict:
@@ -40,8 +44,91 @@ def load_metrics() -> dict:
     return metrics
 
 
-def test_email_classification(dataset: list, version: str, prompt: str, prompt_name: str):
-    outputs = classify([email["email"] for email in dataset], prompt)
+async def load_outputs(dataset, prompt, max_concurrency: int = 4):
+    """Classify concurrently while preserving dataset order and usage alignment."""
+    if isinstance(max_concurrency, bool) or not isinstance(max_concurrency, int) or max_concurrency < 1:
+        raise ValueError("max_concurrency must be a positive integer")
+    if not dataset:
+        return [], []
+
+    semaphore = asyncio.Semaphore(max_concurrency)
+    async with AsyncOpenAI() as client:
+        async def classify_one(email):
+            async with semaphore:
+                started = perf_counter()
+                output, usage = await classify_async(email["email"], prompt, client)
+                output["latency_ms"] = (perf_counter() - started) * 1000
+                return output, usage
+
+        tasks = [asyncio.create_task(classify_one(email)) for email in dataset]
+        try:
+            results = await asyncio.gather(*tasks)
+        finally:
+            # Finish cancellation before closing the shared HTTP client.
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    outputs, usages = zip(*results)
+    return list(outputs), list(usages)
+
+
+def measure_performance(outputs: list[dict], dataset: list[dict], usage: list,
+                        max_latency_ms: float | None = None,
+                        max_total_tokens: int | None = None) -> dict:
+    """Report classifier performance; unset limits produce no pass/fail verdict."""
+    for limit in (max_latency_ms, max_total_tokens):
+        if limit is not None and (not math.isfinite(limit) or limit < 0):
+            raise ValueError("Performance limits must be finite and non-negative")
+
+    requests = []
+    for email, output, request_usage in zip(dataset, outputs, usage, strict=True):
+        token_usage = {
+            "input_tokens": request_usage.input_tokens if request_usage else None,
+            "output_tokens": request_usage.output_tokens if request_usage else None,
+            "total_tokens": request_usage.total_tokens if request_usage else None,
+        }
+        latency = output["latency_ms"]
+        total_tokens = token_usage["total_tokens"]
+        requests.append({
+            "id": email["id"],
+            "latency_ms": latency,
+            **token_usage,
+            "latency_passed": latency <= max_latency_ms if max_latency_ms is not None else None,
+            "token_usage_passed": (
+                total_tokens is not None and total_tokens <= max_total_tokens
+                if max_total_tokens is not None else None
+            ),
+        })
+
+    def total(field):
+        values = [request[field] for request in requests]
+        return sum(values) if values and all(value is not None for value in values) else None
+
+    verdicts = [request[key] for request in requests
+                for key in ("latency_passed", "token_usage_passed")
+                if request[key] is not None]
+    return {
+        "limits": {"max_latency_ms": max_latency_ms, "max_total_tokens": max_total_tokens},
+        "requests": requests,
+        "summary": {
+            "request_count": len(requests),
+            "mean_latency_ms": total("latency_ms") / len(requests) if requests else None,
+            "max_latency_ms": max((r["latency_ms"] for r in requests), default=None),
+            "input_tokens": total("input_tokens"),
+            "output_tokens": total("output_tokens"),
+            "total_tokens": total("total_tokens"),
+            "passed": all(verdicts) if verdicts else None,
+        },
+    }
+
+
+def test_email_classification(outputs: list[dict], dataset: list[dict], version: str, prompt_name: str,
+                              usage: list,
+                              max_latency_ms: float | None = None,
+                              max_total_tokens: int | None = None):
+    performance = measure_performance(outputs, dataset, usage, max_latency_ms, max_total_tokens)
     relevance_cases = list()
     exact_match_cases = list()
 
@@ -67,11 +154,12 @@ def test_email_classification(dataset: list, version: str, prompt: str, prompt_n
 
     result = {
         "dataset_version": version,
+        "performance": performance,
         "relevance": relevance_results.model_dump(mode="json"),
         "exact_match": exact_match_results.model_dump(mode="json"),
     }
 
-    output_path = Path(__file__).resolve().parent / f"{prompt_name}_results.json"
+    output_path = Path(__file__).resolve().parent / "test_results" / f"{prompt_name}_results.json"
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(result, file, indent=2, ensure_ascii=False)
 
