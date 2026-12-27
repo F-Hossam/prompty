@@ -8,8 +8,10 @@ def load_prompt(yaml_file: str):
         data : dict = yaml.safe_load(file)
 
     system_prompt = data["systemPrompt"]
-    examples = data["examples"] if "examples" in data else []
-    prompt = system_prompt + (f"examples: {" ".join(examples)}" if len(examples) > 0 else "")
+    examples = data.get("examples") or ""
+    if isinstance(examples, list):
+        examples = "\n".join(examples)
+    prompt = system_prompt + (f"\nExamples:\n{examples}" if examples else "")
     name = data["name"]
 
     return name, prompt
@@ -28,6 +30,7 @@ def classify(email: str | list[str], prompt: str) -> tuple[dict, ResponseUsage |
 
     output = json.loads(response.output_text)
     output["input"] = input
+    output["model_name"] = llm.model
     usage = response.usage
 
     return output, usage
@@ -43,5 +46,6 @@ async def classify_async(email: str, prompt: str) -> tuple[dict, ResponseUsage |
     )
     output = json.loads(response.output_text)
     output["input"] = input
+    output["model_name"] = llm.model
     return output, response.usage
 

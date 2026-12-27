@@ -3,4 +3,15 @@ name = "prompty"
 version = "1.0.0"
 description = ""
 readme = "README.md"
+dependencies = [
+    "fastapi",
+    "openai",
+    "pydantic>=2",
+    "python-dotenv",
+    "PyYAML",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+test = ["httpx"]
 

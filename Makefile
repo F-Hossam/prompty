@@ -5,4 +5,7 @@ test_classify:
 run_ui:
 	cd ui && npm run dev
 
-.PHONY: test_classify run_ui
+run_api:
+	python -m uvicorn api.api:app --reload
+
+.PHONY: test_classify run_ui run_api

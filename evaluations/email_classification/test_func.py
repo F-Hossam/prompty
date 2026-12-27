@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import quote
 import asyncio
 import json
 import math
@@ -7,12 +8,20 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import ExactMatchMetric, AnswerRelevancyMetric
 from deepeval import evaluate
 from app.features.email_classification import classify_async
+from deepeval.models.llms import OpenAIModel
 
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 judge = os.getenv("LLM_AS_JUDGE")
+evaluation_api_key = os.getenv("EVALUATION_KEY")
+evaluation_base_url = os.getenv("EVALUATION_BASE_URL")
+evaluation_model = OpenAIModel(
+    model=judge,
+    api_key=evaluation_api_key,
+    base_url=evaluation_base_url
+)
 
 
 def load_dataset(dataset_path: Path) -> tuple:
@@ -31,7 +40,7 @@ def load_metrics() -> dict:
 
     relevance_metric = AnswerRelevancyMetric(
         threshold=0.8,
-        model=judge,
+        model=evaluation_model,
         include_reason=True
     )
 
@@ -148,16 +157,21 @@ def test_email_classification(outputs: list[dict], dataset: list[dict], version:
     
     relevance_results = evaluate(test_cases=relevance_cases, metrics=[metrics["relevance"]])
     exact_match_results = evaluate(test_cases=exact_match_cases, metrics=[metrics["exact_match"]])
+    model_name = outputs[0]["model_name"]
 
     result = {
         "dataset_version": version,
+        "model_name": model_name,
         "performance": performance,
         "relevance": relevance_results.model_dump(mode="json"),
         "exact_match": exact_match_results.model_dump(mode="json"),
     }
 
-    output_path = Path(__file__).resolve().parent / "test_results" / f"{prompt_name}_results.json"
+    # Encode separators so provider/model names remain one filename component.
+    filename = f"{quote(model_name, safe='')}_{quote(prompt_name, safe='')}_results.json"
+    output_path = Path(__file__).resolve().parent / "test_results" / "runs" / filename
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(result, file, indent=2, ensure_ascii=False)
 
-    return f"evaluations results are save in {prompt_name}_results.json"
+    return f"Evaluation results saved to {output_path}"

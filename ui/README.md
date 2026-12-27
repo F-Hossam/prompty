@@ -1,27 +1,41 @@
 # Prompty UI
 
-Static Next.js interface for the email classification feature. No authentication, API calls, or AI inference are included.
+Next.js email classification interface. The browser calls FastAPI; provider keys stay on the Python server.
+
+Start the API from the project root:
+
+```bash
+.venv/bin/python -m uvicorn api.api:app --reload
+```
+
+Start the UI in another terminal:
 
 ```bash
 cd ui
 npm install
+# Optional locally; defaults to http://localhost:8000.
+cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The email workspace is also available at `/email-classification/`.
+Open http://localhost:3000. Enter an email or choose a sample, then select **Classify email**. Samples only fill the input. The category, summary, JSON view, and copy action use the API response. Editing input cancels a pending request and clears its result.
 
-The four sample emails and their example results are local fixtures. Choosing a sample updates its preview. Editing an email clears the result; custom email classification is disabled until an API is connected. The JSON view and copy action work locally.
+## Deployment configuration
+
+The UI remains a static export in `out/`.
+
+- Set `NEXT_PUBLIC_API_BASE_URL` in the UI build environment to your deployed API origin (e.g. `https://api.example.com`). It is embedded at build time; rebuild after changing it.
+- Set `API_CORS_ORIGINS` in the API environment to comma-separated allowed UI origins (e.g. `https://prompty.example.com`). Restart the API after changes.
+- Defaults allow `http://localhost:3000` and `http://127.0.0.1:3000` locally.
+- Keep provider credentials in API deployment secrets or the root `.env`. Never use `NEXT_PUBLIC_` for secrets.
+
+## Verification
 
 ```bash
 npm run typecheck
 npm run build
-```
-
-The production build exports static files to `out/`. Serve that directory with a static file server. No environment variables or Python server are needed.
-
-Browser checks cover sample selection, JSON output, custom-input handling, and layouts at 375px, 768px, and 1440px:
-
-```bash
 npx playwright install chromium
 npm test
 ```
+
+Browser tests mock API responses and cover submissions, errors, retry, cancellation, JSON output, hydration, and responsive layouts. No model calls are made. To use an existing UI server: `PLAYWRIGHT_BASE_URL=http://localhost:3000 npm test`.

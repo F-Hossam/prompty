@@ -23,13 +23,12 @@ export function Workspace({ children }: { children: React.ReactNode }) {
             <span><strong>Start with an example</strong><span>Explore the four categories</span></span>
             <ArrowUpRightIcon size={16} aria-hidden="true" />
           </a>
-          <div className="sidebar-caption"><span className="status-dot" /> Static interface preview</div>
+          <div className="sidebar-caption"><span className="status-dot" /> AI feature workspace</div>
         </div>
       </aside>
       <div className="workspace-main">
         <header className="topbar">
           <div className="breadcrumb"><EnvelopeSimpleIcon size={18} aria-hidden="true" /><span>Workspace</span><CaretRightIcon size={13} aria-hidden="true" /><strong>Email classification</strong></div>
-          <span className="preview-label">UI preview</span>
         </header>
         <main id="main-content" tabIndex={-1}>{children}</main>
       </div>

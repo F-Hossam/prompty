@@ -13,7 +13,7 @@ def main():
     with asyncio.Runner() as runner:
         try:
             version, dataset = load_dataset(GOLDEN)
-            prompts_dir = Path(__file__).resolve().parents[2] / "app" / "prompts"
+            prompts_dir = Path(__file__).resolve().parents[2] / "app" / "prompts" / "email_classification"
             prompts_paths = [prompts_dir / "first.yml", prompts_dir / "second.yml"]
 
             for prompt_path in prompts_paths:
