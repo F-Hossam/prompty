@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
   "name": "prompty-ui",
-  "pages_build_output_dir": "./out",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
   "compatibility_date": "2026-12-27"
 }

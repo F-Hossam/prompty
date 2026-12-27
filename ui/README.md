@@ -24,14 +24,26 @@ Open http://localhost:3000. Enter an email or choose a sample, then select **Cla
 
 The UI remains a static export in `out/`.
 
-`ui/wrangler.jsonc` configures the UI as a Pages project, separately from the root API Worker configuration. For the existing CI upload workflow, first create the Pages project once from a logged-in local terminal:
+`ui/wrangler.jsonc` configures the existing `prompty-ui` Worker to serve the static export using Workers Static Assets. The root `wrangler.jsonc` configures the separate `prompty-api` Worker. No Pages project is needed.
+
+Use these settings in the `prompty-ui` Worker build configuration:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `ui` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Local preview command (after building) | `npx wrangler dev` |
+
+For a local validation build that does not deploy:
 
 ```bash
 cd /home/hossam/Desktop/prompty/ui
-npx wrangler pages project create prompty --production-branch main
+npm run build
+npx wrangler deploy --dry-run
 ```
 
-In the UI build settings, use root directory `ui`, build command `npm run build`, and deploy command `npx wrangler pages deploy out --project-name prompty --branch main`. The build token requires Pages write access for the target account. Creating a Worker named `prompty` does not create a Pages project of that name.
+The build token must authorize deployments to the `prompty-ui` Worker. Use `wrangler deploy`, rather than `wrangler pages deploy`.
 
 - Set `NEXT_PUBLIC_API_BASE_URL` in the UI build environment to your deployed API origin (e.g. `https://api.example.com`). It is embedded at build time; rebuild after changing it.
 - Set `API_CORS_ORIGINS` in the API environment to comma-separated allowed UI origins (e.g. `https://prompty.example.com`). Restart the API after changes.
