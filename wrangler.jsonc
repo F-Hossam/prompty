@@ -1,5 +1,5 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
   "name": "prompty-api",
   "main": ".cloudflare/api/worker.py",
   "base_dir": ".cloudflare/api",
