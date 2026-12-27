@@ -65,4 +65,4 @@ Local setup and environment variables are documented in the [README](../README.m
 - Public support datasets did not align directly with the feature's categories and still have coverage limitations after mapping.
 - Small evaluation samples can demonstrate the workflow but cannot justify broad quality claims.
 - Comparison contracts alone do not provide run history, regression detection, alerting, or reports. These remain implementation work.
-- Cloudflare deployment is planned; the repository currently provides static frontend builds and a local FastAPI service, not a completed cloud deployment setup.
+- Cloudflare API deployment is configured and locally verified with a mock provider. Live API/UI deployment has not yet been verified; the frontend and API are separate deployments.

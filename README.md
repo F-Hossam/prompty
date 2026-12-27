@@ -7,6 +7,7 @@ Evaluation, comparison, and reporting support our engineering team as we improve
 - [Platform vision and scope](docs/About.md)
 - [Email classification: behavior, API, and evaluations](docs/email-classification.md)
 - [Frontend setup and deployment configuration](ui/README.md)
+- [Cloudflare API deployment settings](docs/cloudflare.md)
 
 # What I'm Doing (Currently)
 
@@ -16,7 +17,7 @@ The current focus is completing the first feature and preparing the platform for
 - The API validates inputs and outputs and handles provider failures, including rate limits.
 - Internal evaluations measure classification accuracy, summary relevance, per-request latency, and token usage.
 - Shared Pydantic contracts are defined for evaluation runs, comparisons, and policy assessments.
-- Comparison calculations, policy execution, MLflow publishing, and Cloudflare deployment remain planned work.
+- Cloudflare API deployment is configured and locally verified with a mock provider; live deployment is pending. Comparison calculations, policy execution, and MLflow publishing remain planned work.
 
 Access is direct; sign-in and sign-out are not implemented. The sidebar currently contains email classification only.
 

@@ -7,7 +7,7 @@ import httpx
 from fastapi.testclient import TestClient
 from openai import APIConnectionError, APIStatusError, APITimeoutError, RateLimitError
 
-from api.api import app
+from api.api import app, create_app
 
 
 class EmailEndpointTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class EmailEndpointTests(unittest.TestCase):
         self.addCleanup(self.settings.stop)
         self.llm = SimpleNamespace(aclose=AsyncMock())
         get_llm.return_value = self.llm
-        self.classifier = patch("api.api.classify_async", new_callable=AsyncMock)
+        self.classifier = patch("api.routers.email_classification.classify_async", new_callable=AsyncMock)
         self.classify = self.classifier.start()
         self.addCleanup(self.classifier.stop)
 
@@ -61,6 +61,20 @@ class EmailEndpointTests(unittest.TestCase):
                 "Access-Control-Request-Method": "POST",
             })
             self.assertNotIn("access-control-allow-origin", rejected.headers)
+
+    def test_worker_app_uses_injected_settings_and_origin(self):
+        settings = SimpleNamespace(aclose=AsyncMock())
+        self.classify.return_value = ({"category": "general", "summary": "A question."}, None)
+        worker_app = create_app(llm=settings, allowed_origins=["https://ui.example"])
+        with TestClient(worker_app) as client:
+            response = client.post("/email-classification", json={"body": "Hello"},
+                                   headers={"Origin": "https://ui.example"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers["access-control-allow-origin"], "https://ui.example")
+            self.assertIs(self.classify.await_args.kwargs["llm"], settings)
+            settings.aclose.assert_not_awaited()
+        settings.aclose.assert_awaited_once()
+        self.llm.aclose.assert_not_awaited()
 
     def test_rejects_malformed_model_responses(self):
         with TestClient(app) as client:

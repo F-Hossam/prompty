@@ -12,3 +12,12 @@ __pycache__
 *.egg-info/
 build/
 dist/
+
+# Cloudflare Python build output and local secrets
+.wrangler/
+.cloudflare/
+.venv-workers/
+python_modules/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

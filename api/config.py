@@ -47,6 +47,16 @@ class LLM:
             provider=os.getenv("LLM_PROVIDER", "openai").strip().lower(),
         )
 
+    @classmethod
+    def from_bindings(cls, bindings) -> "LLM":
+        """Read Worker runtime bindings directly, without loading a local .env."""
+        return cls(
+            model=(getattr(bindings, "DEFAULT_MODEL", None) or "").strip(),
+            api_key=(getattr(bindings, "OPENAI_API_KEY", None) or "").strip() or None,
+            base_url=(getattr(bindings, "OPENAI_BASE_URL", None) or "").strip() or None,
+            provider=(getattr(bindings, "LLM_PROVIDER", None) or "openai").strip().lower(),
+        )
+
     @cached_property
     def client(self) -> OpenAI:
         return OpenAI(

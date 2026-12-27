@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prompty-api",
+  "main": ".cloudflare/api/worker.py",
+  "base_dir": ".cloudflare/api",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "keep_vars": true,
+  "build": {
+    "command": "python3 scripts/build_cloudflare_api.py"
+  },
+  "vars": {
+    "LLM_PROVIDER": "openai-compatible",
+    "API_CORS_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000"
+  },
+  "secrets": {
+    "required": ["OPENAI_API_KEY", "DEFAULT_MODEL", "OPENAI_BASE_URL"]
+  }
+}

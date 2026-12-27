@@ -1,5 +1,5 @@
 from openai.types.responses import Response, ResponseUsage
-from api.config import get_llm
+from api.config import LLM, get_llm
 import json
 import yaml
 
@@ -36,8 +36,8 @@ def classify(email: str | list[str], prompt: str) -> tuple[dict, ResponseUsage |
     return output, usage
 
 
-async def classify_async(email: str, prompt: str) -> tuple[dict, ResponseUsage | None]:
-    llm = get_llm()
+async def classify_async(email: str, prompt: str, llm: LLM | None = None) -> tuple[dict, ResponseUsage | None]:
+    llm = llm if llm is not None else get_llm()
     input = f"{prompt} \\n here is the email: {email}"
     response = await llm.async_client.responses.create(
         model=llm.model,

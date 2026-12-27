@@ -1,4 +1,5 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from api.config import LLM, get_llm
@@ -12,6 +13,18 @@ class LLMConfigTests(unittest.TestCase):
         llm = LLM(model="local-model", provider="ollama")
         self.assertEqual(llm.api_key, "ollama")
         self.assertEqual(llm.base_url, "http://localhost:11434/v1/")
+
+    @patch("api.config.load_dotenv")
+    def test_worker_bindings_do_not_load_local_environment(self, load_dotenv):
+        llm = LLM.from_bindings(SimpleNamespace(
+            LLM_PROVIDER="openai-compatible", DEFAULT_MODEL="served-model",
+            OPENAI_API_KEY="worker-secret", OPENAI_BASE_URL="https://model.example/v1",
+        ))
+        self.assertEqual(llm.model, "served-model")
+        self.assertEqual(llm.api_key, "worker-secret")
+        self.assertEqual(llm.base_url, "https://model.example/v1")
+        self.assertNotIn("worker-secret", repr(llm))
+        load_dotenv.assert_not_called()
 
     def test_remote_ollama_keeps_credentials(self):
         llm = LLM(model="local-model", provider="ollama", api_key="test-key",
